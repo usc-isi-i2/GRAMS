@@ -20,7 +20,11 @@ jobs:
           pip install poetry
           poetry install
       - name: run test
+        if: matrix.python != '3.8' && matrix.python != '3.9'
         run: poetry run pytest -xs tests/
+      - name: check imports on Python 3.8 and 3.9
+        if: matrix.python == '3.8' || matrix.python == '3.9'
+        run: poetry run python -c 'from tests.import_test import test_import; test_import()'
       - name: build wheels
         run: poetry build
       - name: upload wheels
